@@ -1,4 +1,4 @@
-using BlazorPostgresStarter.Data;
+using BlazorMySqlStarter.Data;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -15,15 +15,17 @@ if (!string.IsNullOrEmpty(port))
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
-// Add PostgreSQL Database
+// Add MySQL Database
 var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL");
+var serverVersion = new MySqlServerVersion(new Version(8, 0, 21)); // MySQL 8.0 compatible
+
 if (!string.IsNullOrEmpty(connectionString))
 {
     // Railway provides DATABASE_URL, convert to EF Core format
     Console.WriteLine("Using Railway DATABASE_URL");
     connectionString = ConvertToEFConnectionString(connectionString);
     builder.Services.AddDbContextFactory<AppDbContext>(options =>
-        options.UseNpgsql(connectionString));
+        options.UseMySql(connectionString, serverVersion));
 }
 else
 {
@@ -35,11 +37,11 @@ else
         Console.WriteLine("WARNING: No database connection string found!");
     }
     builder.Services.AddDbContextFactory<AppDbContext>(options =>
-        options.UseNpgsql(connectionString ?? ""));
+        options.UseMySql(connectionString ?? "Server=localhost;Database=blazorapp;User=root;Password=password", serverVersion));
 }
 
 // Add the sample service
-builder.Services.AddScoped<BlazorPostgresStarter.Services.SampleItemService>();
+builder.Services.AddScoped<BlazorMySqlStarter.Services.SampleItemService>();
 
 // Add health checks for Railway monitoring
 builder.Services.AddHealthChecks();
@@ -80,7 +82,7 @@ app.UseAntiforgery();
 // Health check endpoint for Railway
 app.MapHealthChecks("/health");
 
-app.MapRazorComponents<BlazorPostgresStarter.Components.App>()
+app.MapRazorComponents<BlazorMySqlStarter.Components.App>()
     .AddInteractiveServerRenderMode();
 
 app.Run();
@@ -93,8 +95,8 @@ static string ConvertToEFConnectionString(string databaseUrl)
         var uri = new Uri(databaseUrl);
         var userInfo = uri.UserInfo.Split(':');
 
-        var connString = $"Host={uri.Host};Port={uri.Port};Database={uri.AbsolutePath.Trim('/')};Username={userInfo[0]};Password={userInfo[1]};SSL Mode=Require;Trust Server Certificate=true";
-        Console.WriteLine($"Converted connection string: Host={uri.Host};Port={uri.Port};Database={uri.AbsolutePath.Trim('/')};Username={userInfo[0]}");
+        var connString = $"Server={uri.Host};Port={uri.Port};Database={uri.AbsolutePath.Trim('/')};User={userInfo[0]};Password={userInfo[1]};SslMode=Required";
+        Console.WriteLine($"Converted connection string: Server={uri.Host};Port={uri.Port};Database={uri.AbsolutePath.Trim('/')};User={userInfo[0]}");
         return connString;
     }
     catch (Exception ex)

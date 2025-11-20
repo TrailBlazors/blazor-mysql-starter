@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 
-namespace BlazorPostgresStarter.Data;
+namespace BlazorMySqlStarter.Data;
 
 public class AppDbContext : DbContext
 {

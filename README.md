@@ -1,16 +1,16 @@
-# Blazor + PostgreSQL Starter
+# Blazor + MySQL Starter
 
-**A production-ready Blazor Server + PostgreSQL template optimized for Railway deployment.**
+**A production-ready Blazor Server + MySQL template optimized for Railway deployment.**
 
 Build full-stack web applications with C# and .NET 9. This template includes Entity Framework Core, automatic database migrations, and a complete CRUD demo ready to extend.
 
-[![Deploy on Railway](https://railway.app/button.svg)](https://railway.com/deploy/blazor-postgresql--1)
+[![Deploy on Railway](https://railway.app/button.svg)](https://railway.com/deploy/blazor-mysql--1)
 
 ## ✨ Features
 
-- 🚀 **One-Click Deploy** - Blazor app + PostgreSQL database
+- 🚀 **One-Click Deploy** - Blazor app + MySQL database
 - ⚡ **Blazor Server** - Build interactive UIs with C#
-- 🗄️ **PostgreSQL** - Production database included
+- 🗄️ **MySQL** - Production database included
 - 🔄 **Auto Migrations** - Database schema updates automatically
 - 🎯 **Entity Framework Core** - Modern ORM for .NET
 - 📝 **CRUD Demo** - Working example with create, read, update, delete
@@ -23,8 +23,8 @@ Build full-stack web applications with C# and .NET 9. This template includes Ent
 
 Click the "Deploy on Railway" button above, then:
 
-1. **Add PostgreSQL Database:**
-   - After the app deploys, click **"+ New"** → **"Database"** → **"Add PostgreSQL"**
+1. **Add MySQL Database:**
+   - After the app deploys, click **"+ New"** → **"Database"** → **"Add MySQL"**
    - The `DATABASE_URL` variable will automatically be added to your app
 
 2. **Redeploy:**
@@ -35,16 +35,16 @@ Click the "Deploy on Railway" button above, then:
    - Open the generated Railway URL
    - Go to `/database` to see the CRUD demo!
 
-**✨ First deployment may show an error until PostgreSQL is added - this is expected!**
+**✨ First deployment may show an error until MySQL is added - this is expected!**
 
 ### Local Development
 ```bash
 # Clone the repository
-git clone https://github.com/YOUR_USERNAME/blazor-postgres-starter.git
-cd blazor-postgres-starter/BlazorPostgresStarter
+git clone https://github.com/YOUR_USERNAME/blazor-mysql-starter.git
+cd blazor-mysql-starter/BlazorMySqlStarter
 
-# Install PostgreSQL locally or use Docker
-docker run --name postgres -e POSTGRES_PASSWORD=postgres -p 5432:5432 -d postgres
+# Install MySQL locally or use Docker
+docker run --name mysql -e MYSQL_ROOT_PASSWORD=password -e MYSQL_DATABASE=blazorapp -p 3306:3306 -d mysql:8.0
 
 # Update connection string in appsettings.json if needed
 
@@ -57,8 +57,8 @@ dotnet run
 
 ## 📁 Project Structure
 ```
-blazor-postgres-starter/
-├── BlazorPostgresStarter/          # Main application
+blazor-mysql-starter/
+├── BlazorMySqlStarter/             # Main application
 │   ├── Components/                 # Blazor components
 │   │   ├── Layout/                # Layout components
 │   │   ├── Pages/                 # Page components
@@ -137,7 +137,7 @@ Railway automatically runs the migration on deploy! 🎉
 ## ⚙️ Environment Variables
 
 Railway automatically sets:
-- `DATABASE_URL` - PostgreSQL connection string (auto-configured)
+- `DATABASE_URL` - MySQL connection string (auto-configured)
 - `PORT` - Application port
 - `ASPNETCORE_ENVIRONMENT` - Set to Production
 
@@ -194,18 +194,18 @@ app.MapPost("/api/items", async (SampleItem item, AppDbContext db) =>
 ### View Data in Railway
 
 1. Go to your Railway project
-2. Click on PostgreSQL service
+2. Click on MySQL service
 3. Click "Data" tab to browse tables
 
-### Connect with pgAdmin or psql
+### Connect with MySQL Workbench or mysql CLI
 
-Get the `DATABASE_URL` from Railway dashboard and use your favorite PostgreSQL client.
+Get the `DATABASE_URL` from Railway dashboard and use your favorite MySQL client.
 
 ## 📚 Learn More
 
 - [Blazor Documentation](https://learn.microsoft.com/en-us/aspnet/core/blazor/)
 - [Entity Framework Core](https://learn.microsoft.com/en-us/ef/core/)
-- [PostgreSQL on Railway](https://docs.railway.app/databases/postgresql)
+- [MySQL on Railway](https://docs.railway.app/databases/mysql)
 - [Railway Documentation](https://docs.railway.app/)
 
 ## 🤝 Contributing
@@ -220,4 +220,4 @@ MIT License - see LICENSE file
 
 **Built for the Railway community** 🚂
 
-**⭐ Pro Tip:** Visit `/database` after deployment to see the PostgreSQL integration in action!
+**⭐ Pro Tip:** Visit `/database` after deployment to see the MySQL integration in action!

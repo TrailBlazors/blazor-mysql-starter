@@ -1,7 +1,7 @@
-using BlazorPostgresStarter.Data;
+using BlazorMySqlStarter.Data;
 using Microsoft.EntityFrameworkCore;
 
-namespace BlazorPostgresStarter.Services;
+namespace BlazorMySqlStarter.Services;
 
 public class SampleItemService
 {
