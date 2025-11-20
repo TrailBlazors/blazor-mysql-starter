@@ -4,7 +4,7 @@
 
 Build full-stack web applications with C# and .NET 9. This template includes Entity Framework Core, automatic database migrations, and a complete CRUD demo ready to extend.
 
-[![Deploy on Railway](https://railway.app/button.svg)](https://railway.com/deploy/blazor-mysql--1)
+[![Deploy on Railway](https://railway.app/button.svg)](https://railway.com/deploy/blazor-server-starter)
 
 ## ✨ Features
 
